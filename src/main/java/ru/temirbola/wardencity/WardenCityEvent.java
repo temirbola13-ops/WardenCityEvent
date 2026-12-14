@@ -160,20 +160,22 @@ public final class WardenCityEvent extends JavaPlugin implements Listener, Comma
         if (!(block.getState() instanceof Chest)) return;
         String key = locationKey(block.getLocation());
         if (!getChestKeys().contains(key)) return;
-        event.setCancelled(true);
         Player player = event.getPlayer();
         if (!player.hasPermission("wardencity.use")) {
+            event.setCancelled(true);
             player.sendMessage(color("&cУ тебя нет права использовать эти сундуки."));
             return;
         }
         long now = System.currentTimeMillis() / 1000L;
         long until = cooldowns.getOrDefault(player.getUniqueId(), Collections.emptyMap()).getOrDefault(key, 0L);
         if (until > now) {
+            event.setCancelled(true);
             player.sendMessage(color("&cСундук восстановится через &e" + formatTime(until - now) + "&c."));
             return;
         }
         List<ItemStack> loot = rollLoot();
         if (loot.isEmpty()) {
+            event.setCancelled(true);
             player.sendMessage(color("&cЛут пока не настроен."));
             return;
         }
