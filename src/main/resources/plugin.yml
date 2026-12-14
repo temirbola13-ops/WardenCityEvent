@@ -1,0 +1,18 @@
+name: WardenCityEvent
+version: '${version}'
+main: ru.temirbola.wardencity.WardenCityEvent
+api-version: '1.21'
+author: temirbola13-ops
+description: Warden city chest event with cooldowns and configurable loot
+commands:
+  warden:
+    description: Warden city event administration
+    usage: /warden help
+    aliases: [wardencity]
+permissions:
+  wardencity.admin:
+    description: Manage WardenCityEvent
+    default: op
+  wardencity.use:
+    description: Use Warden city chests
+    default: true
