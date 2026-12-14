@@ -1,0 +1,12 @@
+# WardenCityEvent settings
+cooldown-seconds: 900
+rolls:
+  min: 2
+  max: 5
+display:
+  enabled: true
+  height: 1.35
+  update-ticks: 20
+loot:
+  # Each entry: material, chance (0-100), min, max
+  entries: []
