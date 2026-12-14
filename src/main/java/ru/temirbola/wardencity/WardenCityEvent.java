@@ -199,12 +199,12 @@ public final class WardenCityEvent extends JavaPlugin implements Listener, Comma
         Random random = new Random();
         for (int i = 0; i < rolls && !entries.isEmpty(); i++) {
             for (Map<?, ?> entry : entries) {
-                double chance = ((Number) entry.getOrDefault("chance", 100)).doubleValue();
+                double chance = ((Number) (entry.containsKey("chance") ? entry.get("chance") : 100)).doubleValue();
                 if (random.nextDouble() * 100 >= chance) continue;
                 Material material = Material.matchMaterial(String.valueOf(entry.get("material")));
                 if (material == null || !material.isItem()) continue;
-                int low = Math.max(1, ((Number) entry.getOrDefault("min", 1)).intValue());
-                int high = Math.max(low, ((Number) entry.getOrDefault("max", 1)).intValue());
+                int low = Math.max(1, ((Number) (entry.containsKey("min") ? entry.get("min") : 1)).intValue());
+                int high = Math.max(low, ((Number) (entry.containsKey("max") ? entry.get("max") : 1)).intValue());
                 result.add(new ItemStack(material, low + random.nextInt(high - low + 1)));
                 break;
             }
@@ -450,7 +450,7 @@ public final class WardenCityEvent extends JavaPlugin implements Listener, Comma
             }
             case "reload" -> {
                 if (!admin(sender)) return true;
-                reloadConfig(); loadRegion(); startDisplays();
+                reloadConfig(); loadRegion(); if (displayTask != null) displayTask.cancel(); startDisplays();
                 sender.sendMessage(color("&aКонфигурация перезагружена."));
             }
             default -> sender.sendMessage(color("&cНеизвестная команда. /warden help"));
